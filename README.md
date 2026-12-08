@@ -1,3 +1,13 @@
+---
+title: YT Transcripta
+emoji: 🎬
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # YT Transcripta
 
 Universal Multilingual Video-to-Text & Translation Engine.

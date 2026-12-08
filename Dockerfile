@@ -18,12 +18,16 @@ COPY package.json pnpm-workspace.yaml ./
 RUN pnpm install --no-frozen-lockfile
 
 COPY . .
-RUN pnpm build
+RUN pnpm build \
+    && mkdir -p /app/data \
+    && chown -R 1000:1000 /app
+
+USER 1000
 
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
-ENV PORT=4178
+ENV PORT=7860
 
-EXPOSE 4178
+EXPOSE 7860
 
 CMD ["node", "dist-server/server/index.js"]
