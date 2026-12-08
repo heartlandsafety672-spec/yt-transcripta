@@ -1,0 +1,9 @@
+node_modules/
+dist-client/
+dist-server/
+data/
+.env
+.env.local
+*.db
+*.db-wal
+*.db-shm
