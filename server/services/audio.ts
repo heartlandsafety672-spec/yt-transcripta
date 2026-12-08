@@ -79,12 +79,17 @@ export async function downloadAndChunkAudio(
     onProgress?.('Downloading authorized audio stream...', 32);
 
     const rawTemplate = path.join(workDir, 'source.%(ext)s');
+    const cookieArgs =
+      process.env.YTDLP_COOKIES_PATH && fs.existsSync(process.env.YTDLP_COOKIES_PATH)
+        ? ['--cookies', process.env.YTDLP_COOKIES_PATH]
+        : [];
     try {
       await execFileAsync(
         'yt-dlp',
         [
           '--no-playlist',
           '--no-warnings',
+          ...cookieArgs,
           '-f',
           'bestaudio/best',
           '-x',
