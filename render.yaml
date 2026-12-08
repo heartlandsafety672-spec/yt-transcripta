@@ -10,16 +10,18 @@ services:
         value: production
       - key: HOST
         value: 0.0.0.0
+      - key: PUBLIC_BASE_URL
+        value: https://yt-transcripta.onrender.com
       - key: TRANSCRIPTA_SECRET
         generateValue: true
       - key: ADMIN_TOKEN
         generateValue: true
       - key: LLM_PROVIDER
-        value: groq
+        value: freellmapi
       - key: LLM_BASE_URL
-        value: https://api.groq.com/openai/v1
+        value: https://freellmapi-js2r.onrender.com/v1
       - key: LLM_MODEL
-        value: llama-3.3-70b-versatile
+        value: auto
       - key: STT_PROVIDER
         value: groq
       - key: STT_BASE_URL

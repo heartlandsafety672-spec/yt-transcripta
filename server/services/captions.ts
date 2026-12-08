@@ -38,6 +38,13 @@ function classifyYtDlpError(stderr: string): MediaAccessError {
       'Only public or authorized videos can be transcribed.',
     );
   }
+  if (lower.includes('not a bot') || lower.includes('confirm you\u2019re not a bot') || lower.includes("confirm you're not a bot")) {
+    return new MediaAccessError(
+      'PRIVATE_OR_RESTRICTED',
+      'YouTube requested sign-in verification for this cloud server IP.',
+      'To enable YouTube on cloud hosting, upload your authorized cookies.txt as a Render Secret File (/etc/secrets/cookies.txt) and set YTDLP_COOKIES_PATH=/etc/secrets/cookies.txt.',
+    );
+  }
   if (
     lower.includes('sign in') ||
     lower.includes('members-only') ||
